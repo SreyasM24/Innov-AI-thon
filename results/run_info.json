@@ -1,0 +1,29 @@
+{
+ "n_params": 1755440128,
+ "engine": "vLLM",
+ "n_puzzles": 2000,
+ "n_answered": 2000,
+ "mean_generated_tokens": 1404.6315,
+ "seconds": {
+  "H1+H2": 1874.6,
+  "Qwen 1": 996.3,
+  "Qwen 2": 971.5,
+  "Qwen 3": 871.1,
+  "Qwen 4": 737.7,
+  "Qwen 5": 649.9
+ },
+ "gpus": [
+  "Tesla T4"
+ ],
+ "torch": "2.13.0+cu132",
+ "transformers": "5.19.0",
+ "vllm": "0.32.0",
+ "python": "3.14.11",
+ "weight_sha256": {
+  "adapter_h1/adapter_model.safetensors": "61d24be7a2f26eabc102175e0ada73b22214ad2b078007b35a99742b08608033",
+  "adapter_h2/adapter_model.safetensors": "acdcced3ee1b4836222b30f8f12f8d844015580496cd24b4a5f42a014830c50f",
+  "base/model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+  "base/model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+ },
+ "wall_seconds": 6308.3
+}
