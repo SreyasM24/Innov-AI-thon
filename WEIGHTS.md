@@ -1,6 +1,6 @@
 # Weights
 
-**Download:** https://www.kaggle.com/datasets/parshulakshman/weights-h1-h2-base
+**Download:** https://www.kaggle.com/datasets/parshulakshman/weights-h1-h2-base/versions/1
 
 Put the three folders in `weights/`:
 

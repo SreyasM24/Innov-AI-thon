@@ -65,6 +65,8 @@ python eval/validate.py out/predictions.csv "$INPUT" out/generations.jsonl
 
 The harder and unseen puzzles are our own guess at the hidden test, and we chose C2 + D2 on these same puzzles, so 51.3 is probably a little optimistic.
 
+**Improvement:** harder puzzles went from 15.0% to 43.4%, 2.9 times better than the untrained model. **Still weak:** more than half of the harder and unseen puzzles are wrong. [ERROR_ANALYSIS.md](results/ERROR_ANALYSIS.md) explains why and what we would try next.
+
 All tests, including the failed ones, are in [EXPERIMENTS.md](results/EXPERIMENTS.md), and the weak types in [ERROR_ANALYSIS.md](results/ERROR_ANALYSIS.md). To score and validate the submitted run again:
 
     python eval/score.py results/final_run_51.3/predictions.csv

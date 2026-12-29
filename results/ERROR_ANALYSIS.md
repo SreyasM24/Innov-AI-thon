@@ -11,6 +11,21 @@ The submitted run (`final_run_51.3/`) on our 720 labelled puzzles: 371 right, 34
 
 One "never right" puzzle is a special case: C2 and D2 both answered 96.5 to a question that asks for a whole number.
 
+## What improved, and what is still weak
+
+Against the unchanged Qwen with the official solver, harder puzzles went from 15.0% to 43.4% (2.9 times), seen puzzles from 32.5% to 70.0%, and unseen ones only from 43.0% to 46.0%. More than half of the harder and unseen puzzles are still wrong:
+
+| Split | Wrong | Never right | Outvoted | Agreed, wrong |
+|---|---|---|---|---|
+| Harder | 181 of 320 | 85 | 59 | 37 |
+| Unseen | 108 of 200 | 52 | 39 | 17 |
+
+What we would try next (not tested):
+
+- **Never right:** train on more puzzle types and longer chains of steps.
+- **Outvoted:** weight each vote by how reliable the solver is. Simply doubling the adapters' votes did not help (see [EXPERIMENTS.md](EXPERIMENTS.md)).
+- **Agreed, wrong:** let the unchanged Qwen check once before an agreed answer is final.
+
 ## Per type
 
 Number of right answers for C2, D2 and the final vote, then the kind of mistake.
