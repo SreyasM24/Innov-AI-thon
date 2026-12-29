@@ -1,7 +1,3 @@
-"""Scores a predictions.csv on our 720 labelled puzzles with the official scorer. Other ids in the file are ignored.
-
-    python eval/score.py results/predictions.csv
-"""
 import json, os, sys
 import evaluate
 

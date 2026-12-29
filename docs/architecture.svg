@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1330" width="1240" height="1330" font-family="Segoe UI, Noto Sans, Helvetica, Arial, sans-serif" role="img" aria-label="Flowchart of the solver: two LoRA specialists answer first, agreement ends the puzzle, otherwise the unchanged Qwen adds votes until one answer leads by two"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f3864"/></marker></defs><rect width="1240" height="1330" fill="#fff"/><text x="40" y="48" font-size="30" font-weight="700" fill="#1f3864" text-anchor="start">Two Specialists and a Generalist</text>
+<text x="40" y="76" font-size="17" font-weight="400" fill="#475569" text-anchor="start">One Qwen3-1.7B, two unmerged LoRA adapters, one vote. The code never reads the puzzle.</text>
+<rect x="300" y="105" width="300" height="56" rx="12" fill="#f3f5f9" stroke="#1f3864" stroke-width="2"/>
+<text x="450.0" y="140.0" font-size="19" font-weight="700" fill="#1c2533" text-anchor="middle">Puzzle text</text>
+<polyline points="400,161 400,182 235,182 235,208" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="500,161 500,182 665,182 665,208" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="90" y="210" width="290" height="104" rx="12" fill="#dbe7fb" stroke="#1f3864" stroke-width="2"/>
+<text x="235.0" y="247.0" font-size="19" font-weight="700" fill="#1c2533" text-anchor="middle">Specialist C2</text>
+<text x="235.0" y="271.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">Qwen3-1.7B + LoRA adapter_h1</text>
+<text x="235.0" y="293.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">greedy, up to 1,024 tokens</text>
+<rect x="520" y="210" width="290" height="104" rx="12" fill="#dbe7fb" stroke="#1f3864" stroke-width="2"/>
+<text x="665.0" y="247.0" font-size="19" font-weight="700" fill="#1c2533" text-anchor="middle">Specialist D2</text>
+<text x="665.0" y="271.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">Qwen3-1.7B + LoRA adapter_h2</text>
+<text x="665.0" y="293.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">greedy, up to 1,024 tokens</text>
+<polyline points="235,314 235,400 318,400" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="665,314 665,400 582,400" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<polygon points="450,345.0 580.0,400 450,455.0 320.0,400" fill="#fdebc8" stroke="#b7791f" stroke-width="2"/>
+<text x="450" y="406" font-size="17" font-weight="700" fill="#1c2533" text-anchor="middle">Same answer?</text>
+<polyline points="450,455 450,498" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="462" y="482" font-size="16" font-weight="700" fill="#1f3864" text-anchor="start">No: 809 puzzles (40%)</text>
+<rect x="270" y="500" width="360" height="104" rx="12" fill="#d8f1ec" stroke="#1f3864" stroke-width="2"/>
+<text x="450.0" y="537.0" font-size="19" font-weight="700" fill="#1c2533" text-anchor="middle">Generalist: unchanged Qwen3-1.7B</text>
+<text x="450.0" y="561.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">try k: temperature 0.7, seed k</text>
+<text x="450.0" y="583.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">up to 1,000 tokens</text>
+<polyline points="450,604 450,638" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<polygon points="450,638.0 580.0,690 450,742.0 320.0,690" fill="#fdebc8" stroke="#b7791f" stroke-width="2"/>
+<text x="450" y="685" font-size="17" font-weight="700" fill="#1c2533" text-anchor="middle">Wrote an</text>
+<text x="450" y="707" font-size="17" font-weight="700" fill="#1c2533" text-anchor="middle">ANSWER line?</text>
+<polyline points="320,690 262,690" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="292" y="680" font-size="16" font-weight="700" fill="#1f3864" text-anchor="middle">No</text>
+<rect x="40" y="642" width="220" height="98" rx="12" fill="#d8f1ec" stroke="#1f3864" stroke-width="2"/>
+<text x="150.0" y="676.0" font-size="19" font-weight="700" fill="#1c2533" text-anchor="middle">Forced answer</text>
+<text x="150.0" y="700.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">append “ANSWER:”, the</text>
+<text x="150.0" y="722.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">same model completes it</text>
+<polyline points="150,740 150,815 268,815" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="450,742 450,768" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="462" y="760" font-size="16" font-weight="700" fill="#1f3864" text-anchor="start">Yes</text>
+<rect x="270" y="770" width="360" height="92" rx="12" fill="#fdebc8" stroke="#b7791f" stroke-width="2"/>
+<text x="450.0" y="812.0" font-size="19" font-weight="700" fill="#1c2533" text-anchor="middle">Vote</text>
+<text x="450.0" y="836.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">C2 = 1, D2 = 1, each Qwen try = 1</text>
+<polyline points="450,862 450,892" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<polygon points="450,892.0 580.0,944 450,996.0 320.0,944" fill="#fdebc8" stroke="#b7791f" stroke-width="2"/>
+<text x="450" y="939" font-size="17" font-weight="700" fill="#1c2533" text-anchor="middle">One answer</text>
+<text x="450" y="961" font-size="17" font-weight="700" fill="#1c2533" text-anchor="middle">leads by 2?</text>
+<polyline points="450,996 450,1026" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="462" y="1016" font-size="16" font-weight="700" fill="#1f3864" text-anchor="start">No</text>
+<polygon points="450,1026.0 590.0,1078 450,1130.0 310.0,1078" fill="#fdebc8" stroke="#b7791f" stroke-width="2"/>
+<text x="450" y="1073" font-size="17" font-weight="700" fill="#1c2533" text-anchor="middle">Under 8 tries</text>
+<text x="450" y="1095" font-size="17" font-weight="700" fill="#1c2533" text-anchor="middle">and time left?</text>
+<polyline points="590,1078 735,1078 735,552 632,552" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="747" y="770" font-size="16" font-weight="700" fill="#1f3864" text-anchor="start">Yes: next try</text>
+<polyline points="320,944 20,944 20,1205 268,1205" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="300" y="934" font-size="16" font-weight="700" fill="#1f3864" text-anchor="middle">Yes</text>
+<polyline points="450,1130 450,1168" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="462" y="1154" font-size="16" font-weight="700" fill="#1f3864" text-anchor="start">No: leading answer (tie: earliest Qwen try)</text>
+<rect x="270" y="1170" width="360" height="70" rx="12" fill="#d9f0d3" stroke="#3f8f3f" stroke-width="2"/>
+<text x="450.0" y="1212.0" font-size="21" font-weight="700" fill="#1c2533" text-anchor="middle">Final answer</text>
+<polyline points="505,431 870,431 870,1205 632,1205" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="858" y="455" font-size="16" font-weight="700" fill="#1f3864" text-anchor="end">Yes: 1,191 puzzles (60%), final at once</text>
+<rect x="910" y="105" width="300" height="330" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="930" y="138" font-size="19" font-weight="700" fill="#1f3864" text-anchor="start">Parameters in memory</text>
+<text x="930" y="172" font-size="16" font-weight="400" fill="#1c2533" text-anchor="start">Qwen3-1.7B, loaded once</text>
+<text x="1190" y="192" font-size="17" font-weight="700" fill="#1c2533" text-anchor="end">1,720,574,976</text>
+<text x="930" y="220" font-size="16" font-weight="400" fill="#1c2533" text-anchor="start">LoRA C2</text>
+<text x="1190" y="240" font-size="17" font-weight="700" fill="#1c2533" text-anchor="end">17,432,576</text>
+<text x="930" y="268" font-size="16" font-weight="400" fill="#1c2533" text-anchor="start">LoRA D2</text>
+<text x="1190" y="288" font-size="17" font-weight="700" fill="#1c2533" text-anchor="end">17,432,576</text>
+<line x1="930" x2="1190" y1="306" y2="306" stroke="#94a3b8"/>
+<text x="930" y="334" font-size="17" font-weight="700" fill="#1f3864" text-anchor="start">Total</text>
+<text x="1190" y="334" font-size="19" font-weight="700" fill="#1f3864" text-anchor="end">1,755,440,128</text>
+<text x="1190" y="358" font-size="15" font-weight="400" fill="#475569" text-anchor="end">limit 2,000,000,000</text>
+<text x="930" y="392" font-size="16" font-weight="400" fill="#1c2533" text-anchor="start">2,000 puzzles: 106.3 minutes</text>
+<text x="930" y="414" font-size="16" font-weight="400" fill="#1c2533" text-anchor="start">on one T4 (limit 120)</text>
+<text x="930" y="484" font-size="19" font-weight="700" fill="#1f3864" text-anchor="start">How the specialists learn</text>
+<rect x="910" y="504" width="300" height="54" rx="12" fill="#d8f1ec" stroke="#1f3864" stroke-width="2"/>
+<text x="1060.0" y="538.0" font-size="18" font-weight="700" fill="#1c2533" text-anchor="middle">Unchanged Qwen3-1.7B</text>
+<polyline points="1060,558 1060,614" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1072" y="592" font-size="16" font-weight="700" fill="#1f3864" text-anchor="start">9,496 puzzles</text>
+<rect x="910" y="616" width="300" height="76" rx="12" fill="#f3f5f9" stroke="#1f3864" stroke-width="2"/>
+<text x="1060.0" y="650.0" font-size="18" font-weight="700" fill="#1c2533" text-anchor="middle">E1</text>
+<text x="1060.0" y="674.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">starting point only</text>
+<polyline points="1060,692 1060,768" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1072" y="722" font-size="16" font-weight="700" fill="#1f3864" text-anchor="start">11,250 puzzles:</text>
+<text x="1072" y="743" font-size="16" font-weight="700" fill="#1f3864" text-anchor="start">official + harder</text>
+<rect x="910" y="770" width="300" height="76" rx="12" fill="#dbe7fb" stroke="#1f3864" stroke-width="2"/>
+<text x="1060.0" y="804.0" font-size="18" font-weight="700" fill="#1c2533" text-anchor="middle">C2</text>
+<text x="1060.0" y="828.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">strong on known types</text>
+<polyline points="1060,846 1060,942" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1072" y="874" font-size="16" font-weight="700" fill="#1f3864" text-anchor="start">2,754 maths +</text>
+<text x="1072" y="895" font-size="16" font-weight="700" fill="#1f3864" text-anchor="start">2,752 puzzles</text>
+<rect x="910" y="944" width="300" height="96" rx="12" fill="#dbe7fb" stroke="#1f3864" stroke-width="2"/>
+<text x="1060.0" y="977.0" font-size="18" font-weight="700" fill="#1c2533" text-anchor="middle">D2</text>
+<text x="1060.0" y="1001.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">unseen types: 13.5% to 32.5%</text>
+<text x="1060.0" y="1023.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">(alone, our 720 puzzles)</text>
+<polyline points="1210,531 1228,531 1228,1130 1212,1130" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="910" y="1076" width="300" height="108" rx="12" fill="#d8f1ec" stroke="#1f3864" stroke-width="2"/>
+<text x="1060.0" y="1115.0" font-size="18" font-weight="700" fill="#1c2533" text-anchor="middle">Self-made maths solutions</text>
+<text x="1060.0" y="1139.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">Qwen’s own correct answers</text>
+<text x="1060.0" y="1161.0" font-size="16" font-weight="400" fill="#1c2533" text-anchor="middle">to GSM8K questions</text>
+<polyline points="1060,1076 1060,1042" fill="none" stroke="#1f3864" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="40" y="1290" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Puzzle counts on the left are from the timed run of 2,000 puzzles. Both adapters share the same base weights.</text></svg>

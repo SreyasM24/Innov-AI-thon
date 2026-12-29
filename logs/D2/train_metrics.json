@@ -1,0 +1,22 @@
+{
+ "model": "/tmp/lf/base",
+ "n": 5506,
+ "epochs": 1.0,
+ "seconds": 2464.15,
+ "train_loss": 0.07207779338578289,
+ "tokens_per_s": 695.7259095428443,
+ "seq_stats": {
+  "mean": 311.3645114420632,
+  "max": 1045,
+  "truncated": 0,
+  "total_tokens": 1714373
+ },
+ "gpu": "Tesla T4",
+ "dtype": "torch.float16",
+ "global_step": 345,
+ "sessions": 1,
+ "steps_logged": 345,
+ "last_session_train_loss": 0.07207778934119405,
+ "data_sha256": "30bbeabdac0c4c1d66b6659c995568a224c984387999de1017b018c6d0a66192",
+ "peak_allocated_gb": 10.996618747711182
+}

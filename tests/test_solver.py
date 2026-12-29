@@ -1,4 +1,3 @@
-"""python -m unittest discover tests   (no GPU needed; tests that need torch are skipped without it)"""
 import sys
 import tempfile
 import time
@@ -32,7 +31,7 @@ class SolveVote(unittest.TestCase):
             for r in rows:
                 want = v.continue_batch(tok, model, [tok(r["question"])["input_ids"]], 64)[0]
                 self.assertEqual((texts[r["id"]], tokens[r["id"]]), (tok.decode(want, skip_special_tokens=True), len(want)))
-            self.assertGreater(len(set(tokens.values())), 3)  # sequences really end at different times
+            self.assertGreater(len(set(tokens.values())), 3)
             texts, tokens = {}, {}
             v.run_shard("base", "cpu", tok, model, rows, True, float("inf"), texts, tokens)
             self.assertEqual(len(texts), len(rows))
@@ -44,13 +43,12 @@ class SolveVote(unittest.TestCase):
 
 @unittest.skipUnless(find_spec("torch") and find_spec("peft"), "needs torch and peft")
 class SolveVllm(unittest.TestCase):
-    """The voting steps with a stand-in for the vLLM engine, so no GPU is needed."""
 
     def run_vote(self, script, t0):
         import solve as v
         from types import ModuleType, SimpleNamespace as N
 
-        class Tok:  # one token per character
+        class Tok:
             all_special_ids = [0]
             def decode(self, ids, skip_special_tokens=True): return "".join(map(chr, ids)).replace("\0", "")
             def __call__(self, text, add_special_tokens=False): return {"input_ids": [ord(c) for c in text]}
@@ -61,7 +59,7 @@ class SolveVllm(unittest.TestCase):
             def has_unfinished_requests(self): return bool(self.queue)
             def abort_request(self, rids): self.queue = [q for q in self.queue if q[0] not in rids]
             def step(self):
-                rid, prompt, params, lora = self.queue.pop()  # finishes out of order, as vLLM does
+                rid, prompt, params, lora = self.queue.pop()
                 text = "".join(map(chr, prompt))
                 self.asked.append((lora, text, params.max_tokens))
                 out = [ord(c) for c in script[lora or "base", text]]
@@ -81,7 +79,7 @@ class SolveVllm(unittest.TestCase):
                   ("base", "b"): "hmm\0", ("base", "bhmm\n\nANSWER:"): " 2"}
         engine, texts = self.run_vote(script, time.time())
         self.assertEqual(texts["Qwen 1"], {"b": "hmm\n\nANSWER: 2"})
-        self.assertEqual([k for k in texts if "Qwen" in k], ["Qwen 1", "Qwen 2"])  # 2 votes to 1, then 3 to 1
+        self.assertEqual([k for k in texts if "Qwen" in k], ["Qwen 1", "Qwen 2"])
         self.assertEqual(self.answers, {"a": "7", "b": "2"})
         self.assertEqual([x[2] for x in engine.asked if x[0] is None], [1000, 1024 - 1000 - len("\n\nANSWER:")] * 2)
 
@@ -109,7 +107,6 @@ class SolveVllm(unittest.TestCase):
         self.assertEqual((engine.asked, texts), ([], {"H1": {}, "H2": {}, "Qwen 1": {}}))
 
     def supervise(self, steps, then, **limits):
-        """A stand-in for the vLLM process: saves `steps` steps, then runs the code `then`."""
         import solve as v
         code = ("import json, sys, time; "
                 f"n = {steps}; n < 0 or json.dump({{'seconds': dict.fromkeys(range(n))}}, open(sys.argv[1] + '/run_info.json', 'w')); {then}")
@@ -119,7 +116,7 @@ class SolveVllm(unittest.TestCase):
     def test_failed_or_hanging_vllm_is_noticed(self):
         self.assertEqual(self.supervise(3, "sys.exit(0)"), 3)
         self.assertEqual(self.supervise(-1, "sys.exit(1)"), -1)
-        self.assertEqual(self.supervise(2, "sys.exit(1)"), 2)  # the saved rounds are kept
+        self.assertEqual(self.supervise(2, "sys.exit(1)"), 2)
         for steps, limit in ((-1, "LOAD_MINUTE"), (0, "ADAPTER_MINUTE"), (2, "END_MINUTE")):
             start = time.time()
             self.assertEqual(self.supervise(steps, "time.sleep(60)", **{limit: 0.02}), steps)

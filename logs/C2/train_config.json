@@ -1,8 +1,8 @@
 {
- "command": "/tmp/lf/project/scripts/train_lora.py --model /tmp/lf/base --train /kaggle/input/datasets/anish1410/testdataset/combined_train.jsonl --out /kaggle/working/runs/C2 --micro-bs 4 --grad-accum 4 --init-adapter /tmp/lf/e1_adapter",
+ "command": "/tmp/lf/project/scripts/train_lora.py --model /tmp/lf/base --train /kaggle/input/datasets/parshulakshman/c1-c2-dataset-01/combined_train.jsonl --out /kaggle/working/runs/C2 --micro-bs 4 --grad-accum 4 --init-adapter /tmp/lf/e1_adapter",
  "args": {
   "model": "/tmp/lf/base",
-  "train": "/kaggle/input/datasets/anish1410/testdataset/combined_train.jsonl",
+  "train": "/kaggle/input/datasets/parshulakshman/c1-c2-dataset-01/combined_train.jsonl",
   "out": "/kaggle/working/runs/C2",
   "epochs": 1.0,
   "lr": 0.0002,

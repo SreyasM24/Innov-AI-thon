@@ -1,0 +1,4 @@
+combined 0.5129
+  seen 0.7000  arith 20/25, blood 18/25, calendar 14/25, coding 22/25, direction 19/25, scheduling 13/25, seating 16/25, series 18/25
+  harder 0.4344  arith 18/40, blood 10/40, calendar 12/40, coding 12/40, direction 28/40, scheduling 12/40, seating 17/40, series 30/40
+  unseen 0.4600  inequalities 25/40, knights 19/40, machine 9/40, operators 8/40, pipes 31/40
