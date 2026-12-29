@@ -45,6 +45,13 @@ python solve.py --input "$INPUT" --output-dir out/ --weights-dir weights/
 python eval/validate.py out/predictions.csv "$INPUT" out/generations.jsonl
 ```
 
+**Quick test** on 8 puzzles, to check the setup before a full run (took 240 seconds on a Kaggle T4, including loading the models):
+
+```bash
+head -n 8 eval/inputs_2000.jsonl > quick.jsonl
+python solve.py --input quick.jsonl --output-dir quick_out/ --weights-dir weights/
+```
+
 `solve.py` uses vLLM. If vLLM fails, `solve_vote.py` answers with Transformers in the time that is left. The output folder gets `predictions.csv`, `generations.jsonl` and `run_info.json`; nothing is written anywhere else.
 
 **Names:** the code, its output and the weights folder call C2 "H1" and D2 "H2".

@@ -8,3 +8,6 @@ __pycache__/
 data/coding_old.jsonl
 data/coding_new.jsonl
 /runs/
+/quick.jsonl
+/quick_out/
+/.venv/

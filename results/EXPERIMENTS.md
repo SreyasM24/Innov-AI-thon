@@ -62,3 +62,15 @@ We replayed the vote with saved answers of 11 adapters and other saved Qwen answ
 | C2 + D2 + Qwen, adapter answers count double | 52.1 |
 
 We kept C2 + D2. Choosing the best setup on half of the puzzles and testing it on the other half gained only 0.14 points over C2 + D2. Double votes changed our two real timed runs by -0.5 and 0.0 points.
+
+## Is agreement a good router?
+
+Replay with saved answers of C2, D2 and Qwen: average of 30 random orders, at most 6 Qwen tries. An agreed answer is overruled only if all of Qwen's checks give the same other answer.
+
+| Rule | Seen | Harder | Unseen | Combined | Qwen tokens |
+|---|---|---|---|---|---|
+| **Agreement is final (ours)** | 68.4 | 42.3 | 46.1 | 50.5 | 1.00x |
+| Overruled by 2 checks | 59.5 | 40.1 | 48.9 | 48.8 | 1.24x |
+| Overruled by 3 checks | 63.7 | 41.8 | 48.3 | 50.3 | 1.26x |
+
+Checking agreed answers helps unseen types but hurts seen ones more, and costs about 25% more tokens. So we keep agreement as final.

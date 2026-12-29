@@ -24,7 +24,8 @@ What we would try next (not tested):
 
 - **Never right:** train on more puzzle types and longer chains of steps.
 - **Outvoted:** weight each vote by how reliable the solver is. Simply doubling the adapters' votes did not help (see [EXPERIMENTS.md](EXPERIMENTS.md)).
-- **Agreed, wrong:** let the unchanged Qwen check once before an agreed answer is final.
+
+For the third group we found no fix yet. In replays, checking agreed answers with 2 or 3 Qwen tries did not raise the total (48.8 and 50.3 against 50.5).
 
 ## Per type
 
